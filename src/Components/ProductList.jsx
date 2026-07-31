@@ -27,6 +27,9 @@ const ProductList = () => {
       </h2>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+        {products?.map((Product) =>{
+          
+        })}  
           <div class="bg-white border border-gray-200 rounded-xl p-4 flex flex-col justify-between shadow-sm hover:shadow-md transition-shadow duration-200">
             <div class="w-full h-48 bg-gray-50 rounded-lg flex items-center justify-center p-4 mb-4 overflow-hidden">
               <img
