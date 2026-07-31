@@ -9,3 +9,6 @@ export const productApi = createApi({
         }),
     }),
 });
+
+//expoert hools generated for the query endpoint
+export const {useGetProductQuery} = productApi;

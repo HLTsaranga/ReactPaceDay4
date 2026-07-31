@@ -6,7 +6,8 @@ export const store = configureStore({
         [productApi.reducerPath]: productApi.reducer,
 
     },
-    middleware:() =>{
+    middleware:(getDefaultMiddleware) =>{
+        getDefaultMiddleware().concat(productApi.middleware),
 
     }
 });
