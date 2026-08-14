@@ -53,7 +53,7 @@ const DashboardCards = () => {
           <button
             className="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-medium py-2.5 px-4 rounded-xl transition-colors duration-150 shadow-sm text-sm"
             onClick={() =>{
-              Navigate("/userList");
+              Navigate("/ProductList");
           }}
           >
             View Products
@@ -78,7 +78,7 @@ const DashboardCards = () => {
             <button
               className="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-medium py-2.5 px-3 rounded-xl transition-colors duration-150 shadow-sm text-sm"
               onClick={() =>{
-                Navigate("/contactList");
+                Navigate("/ContactList");
             }}
             >
               View List

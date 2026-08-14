@@ -12,35 +12,33 @@ const ContactList = () => {
               <th className="border border-gray-300 p-2 text-left">Name</th>
               <th className="border border-gray-300 p-2 text-left">Email</th>
               <th className="border border-gray-300 p-2 text-left">Message</th>
-              <th className="border border-gray-300 p-2 text-left">Action</th>
+              <th className="border border-gray-300 p-2 text-center" colSpan="2">Action</th>
             </tr>
           </thead>
 
           {/* Table Body */}
           <tbody>
-            
-              <tr key={index} className="hover:bg-gray-50">
-                <td className="border border-gray-300 p-2"></td>
-                <td className="border border-gray-300 p-2"></td>
-                <td className="border border-gray-300 p-2"></td>
-                <td className="border border-gray-300 p-2"></td>
-                <td className="border border-gray-300 p-2 text-center">
-                  <button
-                    className="rounded bg-red-100 px-3 py-1 text-xs font-semibold text-red-700 hover:bg-red-200 transition-colors"
-                  >
-                    Delete
-                  </button>
-                </td>
-                <td className="border border-gray-300 p-2 text-center">
-                  <button
-                    
-                    className="rounded bg-amber-300 px-3 py-1 text-xs font-semibold text-red-700 hover:bg-red-200 transition-colors"
-                  >
-                    Edit
-                  </button>
-                </td>
-              </tr>
-            
+            {/* FIX: Removed undefined 'index' and replaced with a static key */}
+            <tr key="1" className="hover:bg-gray-50">
+              <td className="border border-gray-300 p-2"></td>
+              <td className="border border-gray-300 p-2"></td>
+              <td className="border border-gray-300 p-2"></td>
+              <td className="border border-gray-300 p-2"></td>
+              <td className="border border-gray-300 p-2 text-center">
+                <button
+                  className="rounded bg-red-100 px-3 py-1 text-xs font-semibold text-red-700 hover:bg-red-200 transition-colors"
+                >
+                  Delete
+                </button>
+              </td>
+              <td className="border border-gray-300 p-2 text-center">
+                <button
+                  className="rounded bg-amber-300 px-3 py-1 text-xs font-semibold text-red-700 hover:bg-red-200 transition-colors"
+                >
+                  Edit
+                </button>
+              </td>
+            </tr>
           </tbody>
         </table>
         <div className="mt-6 flex justify-center">
