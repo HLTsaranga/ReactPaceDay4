@@ -9,6 +9,7 @@ import {Provider} from "react-redux"
 import store from './Redux/Store'
 import ProductList from './Components/ProductList'
 import UserDetails from './Components/UserDetails'
+import EditContact from './Components/EditContact'
 
 function App() {
   const [count, setCount] = useState(0)
@@ -24,12 +25,11 @@ function App() {
                 <Route path="/contactForm" element={<ContactForm/>}></Route>
                 <Route path="/contactList" element={<ContactList/>}></Route>
                 <Route path="/user-post/:userid" element={<UserDetails/>}></Route>
+                <Route path="/EditContact/:id" element={<EditContact/>}></Route>
 
                         
               </Routes>
       </BrowserRouter>
-
-
      </Provider>
         
       

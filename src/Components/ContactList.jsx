@@ -16,13 +16,15 @@ const ContactList = () => {
 
   const handleEdit = (index) => {
     dispatch(setEditIndex(index));  // Loads Item into formdata
-    navigate('/editcontact/${index}');  // Redirect to form page to
+    navigate(`/editContact/${index}`);  // Redirect to form page to
   };
 
   const handleAddNew = () => {
     dispatch(resetForm()); // clears any residual form state
     navigate("/contactForm");
   };
+
+  
 
   return (
     <div>
@@ -60,7 +62,10 @@ const ContactList = () => {
                       Delete
                     </button>
                     <button
-                      onClick={() => handleEdit(index)}
+                      
+                      onClick={() => {
+                        navigate("/editContact");
+                      }}
                       className="rounded bg-amber-300 px-3 py-1 text-xs font-semibold text-amber-900 hover:bg-amber-400 transition-colors"
                     >
                       Edit
