@@ -1,6 +1,28 @@
 import React from 'react'
+import { useDispatch, useSelector } from 'react-redux'
+import { useNavigate } from 'react-router-dom';
+import { saveContact, updateField } from '../Redux/Slices/ContactSlice';
 
 const ContactForm = () => {
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
+
+  //Destructure status, error, formdata and editIndex form the 
+  const {formData, editIndex, status, error} = useSelector(
+    (state) => state.contact,
+  );
+    
+  const handleChange = (e) => {
+    const {name, value} = e.target;
+    dispatch(updateField({name, value}));
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    dispatch(saveContact()); //handle both addition new or updating
+    navigate("/contactList"); //redirect to list view after saving contact
+  };
+
   return (
     <div>
         <div className="flex min-h-screen items-center justify-center bg-gray-50 px-4 py-12">
@@ -8,15 +30,19 @@ const ContactForm = () => {
           {/* Form Header */}
           <div className="mb-6">
             <h2 className="text-2xl font-bold tracking-tight text-gray-900">
-              Get in Touch
+              {editIndex !== null 
+                ? "Edit Contact"
+                : "Get in Touch"}
             </h2>
             <p className="text-sm text-gray-500">
-              Please fill out the form below to send a message.
+              {editIndex !== null
+                ? "Update the details below."
+                : "Please fill out the form below to send a message"}
             </p>
           </div>
 
           {/* Form Body */}
-          <form  className="space-y-4">
+          <form  onSubmit={handleSubmit} className="space-y-4"> 
             {/* Name Field */}
             <div>
               <label
@@ -28,7 +54,10 @@ const ContactForm = () => {
               <input
                 type="text"
                 name="name"
+                value={formData.name}
                 placeholder="John Doe"
+                onChange={handleChange}
+                required
                 className="mt-1 block w-full rounded-lg border border-gray-300 px-3 py-2 text-gray-900 placeholder-gray-400 shadow-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 sm:text-sm"
               />
             </div>
@@ -44,7 +73,10 @@ const ContactForm = () => {
               <input
                 type="email"
                 name="email"
+                value={formData.email}
                 placeholder="john@example.com"
+                onChange={handleChange}
+                required
                 className="mt-1 block w-full rounded-lg border border-gray-300 px-3 py-2 text-gray-900 placeholder-gray-400 shadow-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 sm:text-sm"
               />
             </div>
@@ -59,8 +91,11 @@ const ContactForm = () => {
               </label>
               <textarea
                 name="message"
+                value={formData.message}
                 rows={4}
                 placeholder="Write your message here..."
+                onChange={handleChange}
+                required
                 className="mt-1 block w-full rounded-lg border border-gray-300 px-3 py-2 text-gray-900 placeholder-gray-400 shadow-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 sm:text-sm"
               />
             </div>
@@ -68,9 +103,14 @@ const ContactForm = () => {
             {/* Submit Button */}
             <button
               type="submit"
+              disabled = {status === "loading"}
               className="w-full rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/50 transition-colors"
             >
-              Submit Message
+              {status === "loading"
+                ? "Saving...."
+                : editIndex !== null
+                    ? "Update Contact"
+                    : "Submit Message"}
             </button>
           </form>
         </div>
