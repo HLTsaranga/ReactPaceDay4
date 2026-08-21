@@ -36,7 +36,7 @@ const EditContact = () => {
     const handleSubmit = (e) => {
         e.preventDefault();
         dispatch(saveContact());
-        navigate("/contactList");
+        navigate("/ContactList");
     };
 
     return (
