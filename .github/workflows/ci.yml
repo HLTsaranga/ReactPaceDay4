@@ -1,4 +1,5 @@
-name: React CI Pipeline
+
+name: React Multi-Stage CI Pipeline
 
 on:
   push:
@@ -9,9 +10,48 @@ on:
       - main
 
 jobs:
-  build:
+  validate:
+    name: "Stage 1 - Validate"
     runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
 
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Validate Project Files
+        run: |
+          test -f package.json
+          test -f package-lock.json
+          test -f index.html
+          test -d src
+          echo "Project files validated successfully"
+
+  install:
+    name: "Stage 2 - Install Dependencies"
+    needs: validate
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install Dependencies
+        run: npm ci --include=optional
+
+  build:
+    name: "Stage 3 - Build React App"
+    needs: install
+    runs-on: ubuntu-latest
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
@@ -21,8 +61,41 @@ jobs:
         with:
           node-version: 20
 
-      - name: Install dependencies
+      - name: Install Dependencies
         run: npm ci --include=optional
 
       - name: Build React Project
         run: npm run build
+
+      - name: Upload Build Files
+        uses: actions/upload-artifact@v4
+        with:
+          name: react-build
+          path: dist/
+
+  test:
+    name: "Stage 4 - Test Build Output"
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download Build Files
+        uses: actions/download-artifact@v4
+        with:
+          name: react-build
+          path: dist/
+
+      - name: Verify Build
+        run: |
+          test -f dist/index.html
+          echo "Build output verified successfully"
+
+  deploy-check:
+    name: "Stage 5 - Deployment Readiness"
+    needs: test
+    runs-on: ubuntu-latest
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    steps:
+      - name: Deployment Readiness Check
+        run: |
+          echo "React application is ready for deployment"
+          echo "CI Pipeline completed successfully"
