@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 import { configureStore } from "@reduxjs/toolkit";
 import { productApi } from "./Slices/ProductSlice";
 import { usersApi } from "./Slices/UserSlice";
@@ -18,3 +19,18 @@ export const Store = configureStore({
 });
 
 export default Store;
+=======
+import { configureStore } from "@reduxjs/toolkit";
+import { productApi } from "./Slices/ProductSlice";
+
+export const store = configureStore({
+    reducer:{
+        [productApi.reducerPath]: productApi.reducer,
+
+    },
+    middleware:(getDefaultMiddleware) =>{
+        getDefaultMiddleware().concat(productApi.middleware),
+
+    }
+});
+>>>>>>> 99d425f944da479de494a2395898c6440fdd2e8c
