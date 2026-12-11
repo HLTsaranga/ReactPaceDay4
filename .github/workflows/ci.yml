@@ -1,29 +1,77 @@
-
-name: React CI Pipeline
+﻿name: Multi-Stage Pipeline
 
 on:
   push:
-    branches:
-      - main
+    branches: [ "main" ]
   pull_request:
-    branches:
-      - main
+    branches: [ "main" ]
 
 jobs:
-  build:
+  lint-and-validate:
+    name: "Stage 1: Lint & Validate"
     runs-on: ubuntu-latest
-
     steps:
-      - name: Checkout Repository
+      - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
+      - name: Validate required files exist
+        run: |
+          test -f First.html
+          test -f README.md
+          echo "Required files verified."
+
+      - name: Basic HTML & Markdown sanity check
+        run: |
+          grep -qi "<html" First.html || (echo "Missing <html> tag in First.html" && exit 1)
+          test -s README.md || (echo "README.md is empty" && exit 1)
+          echo "Lint checks passed."
+
+  build:
+    name: "Stage 2: Build"
+    needs: lint-and-validate
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Assemble build artifact
+        run: |
+          mkdir -p dist
+          cp First.html README.md dist/
+          ls -la dist/
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
         with:
-          node-version: 20
+          name: site-build
+          path: dist/
 
-      - name: Install Dependencies
-        run: npm install
+  test:
+    name: "Stage 3: Test"
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download build artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: site-build
+          path: dist/
 
-      - name: Build React Project
-        run: npm run build
+      - name: Verify built output
+        run: |
+          test -f dist/First.html
+          test -f dist/README.md
+          echo "Build output verified successfully."
+
+  deploy-check:
+    name: "Stage 4: Deploy Readiness"
+    needs: test
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Simulate deployment step
+        run: |
+          echo "Ready to deploy First.html from branch ${GITHUB_REF_NAME}."
